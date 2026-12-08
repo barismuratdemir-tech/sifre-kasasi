@@ -216,13 +216,22 @@ kbd{font-family:var(--mono);font-size:11px;background:var(--panel-2);border:1px 
 /* ---------- mobil ---------- */
 @media (max-width:899px){
   #shell,#shell.page{grid-template-columns:1fr;grid-template-rows:1fr auto}
-  #side{position:fixed;z-index:60;inset:0 auto 0 0;width:82vw;max-width:300px;transform:translateX(-105%);transition:transform .22s ease;box-shadow:var(--sh-lg)}
-  #shell.drawer #side{transform:none}
+  html,body{overflow-x:hidden;width:100%;max-width:100vw}
+  #shell{width:100%;max-width:100vw}
+  #side{position:fixed;z-index:60;top:0;bottom:0;left:0;width:82vw;max-width:300px;display:none;box-shadow:var(--sh-lg)}
+  #shell.drawer #side{display:flex;animation:inL .2s ease}
   #shell.drawer #scrim{display:block;position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.4)}
-  #listPane{border-right:0;grid-row:1}
-  #detailPane{position:fixed;inset:0;z-index:40;transform:translateX(100%);transition:transform .22s ease;background:var(--bg)}
-  #shell.detail #detailPane,#shell.page #detailPane{transform:none}
-  #shell.page #listPane{display:flex}
+  #listPane{border-right:0;grid-row:1;width:100%;max-width:100vw}
+  #detailPane{position:fixed;top:0;left:0;right:0;bottom:0;z-index:40;display:none;background:var(--bg);overflow-x:hidden}
+  #shell.detail #detailPane,#shell.page #detailPane{display:block;animation:inR .2s ease}
+  #shell.page #listPane{display:flex;visibility:hidden}
+  input,select,textarea{font-size:16px}
+  .d-head{flex-wrap:wrap}
+  .d-head .tx{flex:1 1 0}
+  .d-acts{width:100%;justify-content:flex-end}
+  .gen-out{font-size:18px}
+  .stats{grid-template-columns:1fr 1fr}
+  .set-row{flex-wrap:wrap}
   .d-wrap{padding:calc(12px + var(--safe-t)) 16px calc(100px + var(--safe-b))}
   .d-back{display:inline-flex}
   .row .qa{display:flex} .row .fl{display:none} .row:hover .fl{display:none}
@@ -241,3 +250,6 @@ kbd{font-family:var(--mono);font-size:11px;background:var(--panel-2);border:1px 
 }
 @media (min-width:900px){ .fab,.m-only{display:none!important} }
 @media (min-width:900px) and (max-width:1180px){ #shell{grid-template-columns:220px 320px 1fr} #shell.page{grid-template-columns:220px 1fr} }
+
+@keyframes inR{from{transform:translateX(30px);opacity:0}to{transform:none;opacity:1}}
+@keyframes inL{from{transform:translateX(-30px);opacity:0}to{transform:none;opacity:1}}
